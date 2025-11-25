@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Header title -->
+        <TextView
+            android:id="@+id/tvTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Wifi Control Robot"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"/>
+
+        <!-- IP Address label -->
+        <TextView
+            android:id="@+id/tvIpLabel"
+            android:layout_below="@id/tvTitle"
+            android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="IP Address"
+            android:gravity="center"/>
+
+        <!-- IP Address (editable if mau diubah) -->
+        <EditText
+            android:id="@+id/etIp"
+            android:layout_below="@id/tvIpLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="4dp"
+            android:text="192.168.4.1"
+            android:gravity="center"
+            android:textSize="24sp"
+            android:padding="6dp"/>
+
+        <!-- Direction pad container (3x3) -->
+        <GridLayout
+            android:id="@+id/gridPad"
+            android:layout_below="@id/etIp"
+            android:layout_marginTop="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:rowCount="3"
+            android:columnCount="3"
+            android:alignmentMode="alignMargins"
+            android:columnOrderPreserved="false">
+
+            <!-- Row 1 -->
+            <ImageButton
+                android:id="@+id/btnUpLeft"
+                android:layout_row="0" android:layout_column="0"
+                android:src="@drawable/ic_arrow_up_left"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="UpLeft"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"/>
+
+            <ImageButton
+                android:id="@+id/btnUp"
+                android:layout_row="0" android:layout_column="1"
+                android:src="@drawable/ic_arrow_up"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Up"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"/>
+
+            <ImageButton
+                android:id="@+id/btnUpRight"
+                android:layout_row="0" android:layout_column="2"
+                android:src="@drawable/ic_arrow_up_right"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="UpRight"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"/>
+
+            <!-- Row 2 -->
+            <ImageButton
+                android:id="@+id/btnLeft"
+                android:layout_row="1" android:layout_column="0"
+                android:src="@drawable/ic_arrow_left"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Left"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"/>
+
+            <!-- CENTER: kosong / bisa pasang logo tanpa fungsi voice -->
+            <ImageView
+                android:id="@+id/imgCenter"
+                android:layout_row="1" android:layout_column="1"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"
+                android:src="@drawable/ic_stop_circle"
+                android:contentDescription="center"
+                android:scaleType="centerInside"/>
+
+            <ImageButton
+                android:id="@+id/btnRight"
+                android:layout_row="1" android:layout_column="2"
+                android:src="@drawable/ic_arrow_right"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Right"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"/>
+
+            <!-- Row 3 -->
+            <ImageButton
+                android:id="@+id/btnDownLeft"
+                android:layout_row="2" android:layout_column="0"
+                android:src="@drawable/ic_arrow_down_left"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="DownLeft"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"/>
+
+            <ImageButton
+                android:id="@+id/btnDown"
+                android:layout_row="2" android:layout_column="1"
+                android:src="@drawable/ic_arrow_down"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Down"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"/>
+
+            <ImageButton
+                android:id="@+id/btnDownRight"
+                android:layout_row="2" android:layout_column="2"
+                android:src="@drawable/ic_arrow_down_right"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="DownRight"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_columnWeight="1"/>
+
+        </GridLayout>
+
+        <!-- SeekBar speed -->
+        <LinearLayout
+            android:id="@+id/layout_speed"
+            android:layout_below="@id/gridPad"
+            android:layout_marginTop="18dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvSpeedLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Speed:"
+                android:textSize="16sp"/>
+
+            <TextView
+                android:id="@+id/tvSpeedValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="128"
+                android:textSize="16sp"/>
+        </LinearLayout>
+
+        <SeekBar
+            android:id="@+id/seekBarSpeed"
+            android:layout_below="@id/layout_speed"
+            android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:max="255"
+            android:progress="0"/>
+
+        <!-- Optional: status -->
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_below="@id/seekBarSpeed"
+            android:layout_marginTop="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:gravity="center"/>
+
+    </RelativeLayout>
+</ScrollView>
